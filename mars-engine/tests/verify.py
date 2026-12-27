@@ -1,4 +1,4 @@
-"""Verification suite for Mars 0.3.1.
+"""Verification suite for Mars 0.4.
 
     .venv\\Scripts\\python tests\\verify.py                # everything
     .venv\\Scripts\\python tests\\verify.py --quick        # smaller position sets
@@ -22,9 +22,9 @@ from pathlib import Path
 import chess
 
 ROOT = Path(__file__).resolve().parent.parent
-ENGINE = ROOT / "bin" / "Mars-0.3.1.exe"
-NET = ROOT / "bin" / "mars-0.3.ksn4"
-NET_SHA256 = "2782b3b1f65c3aab916340a129ee156deb918b8211f946d6a547982a9169058a"
+ENGINE = ROOT / "bin" / "Mars-0.4.exe"
+NET = ROOT / "bin" / "mars-0.4.ksn4"
+NET_SHA256 = "dc7fec04fd334c13fa7abe9e382286a559178aafa2b9d31f98da0cd51e54ef1b"
 
 BENCH_FENS = [
     chess.STARTING_FEN,
@@ -152,7 +152,7 @@ def test_identification() -> None:
     e = Uci(ENGINE)
     e.send("uci")
     out = e.until("uciok", 30)
-    check("id name Mars 0.3.1", "id name Mars 0.3.1" in out)
+    check("id name Mars 0.4", "id name Mars 0.4" in out)
     check("id author Kane", "id author Kane" in out)
     check("default Threads 4", "option name Threads type spin default 4 min 1 max 256" in out)
     check("default Hash 256", "option name Hash type spin default 256 min 1 max 4096" in out)
@@ -166,9 +166,9 @@ def test_identification() -> None:
 def test_network() -> None:
     print("Network")
     digest = hashlib.sha256(NET.read_bytes()).hexdigest()
-    check("mars-0.3.ksn4 is the released network", digest == NET_SHA256, digest[:16])
+    check("mars-0.4.ksn4 is the released network", digest == NET_SHA256, digest[:16])
     params = (NET.stat().st_size - 64) // 2
-    check("about 6.31M parameters", 6_300_000 < params < 6_320_000, f"{params:,} int16 words")
+    check("about 9.46M parameters", 9_450_000 < params < 9_470_000, f"{params:,} int16 words")
     missing = subprocess.run([str(ENGINE), str(ROOT / "bin" / "nope.ksn4")], capture_output=True, text=True,
                              input="quit\n", timeout=30)
     check("missing network is a clean error", missing.returncode == 1 and "cannot open" in missing.stderr)

@@ -1,7 +1,8 @@
-# Build Mars 0.3.1 with MSVC, using profile-guided optimisation.
-# Usage: .\build.ps1 [-Scalar] [-NoPgo]
-# Output: ..\bin\Mars-0.3.1.exe (network ..\bin\mars-0.3.ksn4 must be next to it).
-param([switch]$Scalar, [switch]$NoPgo)
+# Build Mars 0.4 with MSVC, using profile-guided optimisation.
+# Usage: .\build.ps1 [-Scalar | -Avx512] [-NoPgo] [-ProfileNet path]
+# -Avx512 needs a CPU with AVX512-VNNI and writes ..\bin\Mars-0.4-avx512.exe.
+# Output: ..\bin\Mars-0.4.exe (network ..\bin\mars-0.4.ksn4 must be next to it).
+param([switch]$Scalar, [switch]$Avx512, [switch]$NoPgo, [string]$ProfileNet)
 $ErrorActionPreference = 'Stop'
 $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
 $vs = & $vswhere -products * -latest -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
@@ -9,9 +10,9 @@ if (-not $vs) { throw 'Visual Studio Build Tools with the C++ x64 toolset not fo
 $bin = Join-Path (Split-Path $PSScriptRoot) 'bin'
 $out = Join-Path $PSScriptRoot 'build'
 New-Item -ItemType Directory -Force $out, $bin | Out-Null
-$name = if ($Scalar) { 'Mars-0.3.1-scalar' } else { 'Mars-0.3.1' }
-$arch = if ($Scalar) { '' } else { '/arch:AVX2 /favor:AMD64 /Ob3' }
-$net = Join-Path $bin 'mars-0.3.ksn4'
+$name = if ($Scalar) { 'Mars-0.4-scalar' } elseif ($Avx512) { 'Mars-0.4-avx512' } else { 'Mars-0.4' }
+$arch = if ($Scalar) { '' } elseif ($Avx512) { '/arch:AVX512 /DMARS_USE_AVX512 /favor:AMD64 /Ob3' } else { '/arch:AVX2 /favor:AMD64 /Ob3' }
+$net = if ($ProfileNet) { (Resolve-Path $ProfileNet).Path } else { Join-Path $bin 'mars-0.4.ksn4' }
 $exe = Join-Path $bin "$name.exe"
 
 function Invoke-Compile([string]$linkExtra) {

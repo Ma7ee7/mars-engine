@@ -104,3 +104,15 @@ move's PV side line, not on the played move; a training converter must read it f
   skip openings already there, and run with `--jobs 2`. Wait for the user's go-ahead.
 - Before going live: set `engine.name` and `ponder: true` in `config`, and check that the bot
   really ponders (`ponderhit` in the log). Pondering roughly doubles CPU use during games.
+
+## Mars 0.4 (2026-12-27)
+
+- New, wider network (1536 against 1024) trained from scratch. Search as in 0.3.1; pondering is
+  supported but still off in `config`.
+- New AVX-512 build, `Mars-0.4-avx512.exe`, which the bot uses. Results are identical to the AVX2 build.
+- Network against 0.3, both on the Mars-0.3 executable, 1 thread: 400 games at 20,000 nodes
+  125W 180D 95L, +26 Elo (95% +2 to +50); 600 games at 5s+0.05 127W 357D 116L, +6 Elo (-10 to +22).
+  Not tested with 8 threads or longer clocks.
+- Speed with 8 threads, median of 3 runs of `bench 19`: 0.3 10.0M nodes/s, 0.4 AVX2 8.3M,
+  0.4 AVX-512 9.6M.
+- The old experiment formerly called `mars-0.4.ksn4` is now `mars-exp-0.4.ksn4`.

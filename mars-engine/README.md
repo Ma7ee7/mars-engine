@@ -1,11 +1,11 @@
 # Mars Engine
 
-Mars 0.3 by Kane: a UCI chess engine (6.31M-parameter KSN4 network) and a Lichess bot around it.
-Its network was trained from scratch (see `training\mars_train_colab.ipynb`) and is not the Kestrel V4
+Mars 0.4 by Kane: a UCI chess engine (9.46M-parameter KSN4 network) and a Lichess bot around it.
+Its network was trained from scratch and is not the Kestrel V4
 network. The engine code and network format grew out of Kestrel V4, with changes to the search since.
 
 Only the first release, Mars 0.1, was Kestrel V4 renamed. `tests\verify.py` still compares against
-Kestrel V4 by default, so its parity checks are expected to fail for Mars 0.3.
+Kestrel V4 by default, so its parity checks are expected to fail for Mars 0.4.
 
 ## Quick start
 
@@ -24,7 +24,7 @@ these finish the current game first. Ctrl+C twice or "Stop now" ends it immediat
 
 ## Layout
 
-    bin\          Mars-0.3.exe and mars-0.3.ksn4
+    bin\          Mars-0.4.exe, Mars-0.4-avx512.exe and mars-0.4.ksn4
     source\       engine source, build.ps1, CMakeLists.txt
     bot\          supervisor, lichess-bot launcher with monitoring hooks, token tools
     bot\lichess-bot\   the unmodified upstream client (commit in bot\lichess-bot.commit)
@@ -45,8 +45,13 @@ these finish the current game first. Ctrl+C twice or "Stop now" ends it immediat
 
 ## Engine command line
 
-    Mars-0.3.exe [network] [eval|qsearch|verify [depth]|bench [depth threads hashMB]]
-    Mars-0.3.exe perft <depth> [fen]
+    Mars-0.4.exe [network] [eval|qsearch|verify [depth]|bench [depth threads hashMB]]
+    Mars-0.4.exe perft <depth> [fen]
 
-With no arguments it speaks UCI and loads `mars-0.3.ksn4` from its own folder. It can be used in
+With no arguments it speaks UCI and loads `mars-0.4.ksn4` from its own folder. It can be used in
 any UCI chess GUI.
+
+`Mars-0.4-avx512.exe` plays the same moves at the same node count but searches faster. It needs a CPU
+with AVX512-VNNI (AMD Zen 4, Intel Ice Lake or newer). Build it with `source\build.ps1 -Avx512`.
+The bot is set to use it; on other CPUs, change `engine.name` in `config\mars.yml` and `ENGINE` in
+`bot\common.py` to `Mars-0.4.exe`.

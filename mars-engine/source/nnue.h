@@ -13,6 +13,10 @@
 #endif
 #include "chess.hpp"
 
+#if defined(__AVX512BW__) && defined(MARS_USE_AVX512)  // also needs AVX512-VNNI (Zen 4, Ice Lake or newer)
+#define MARS_AVX512
+#endif
+
 namespace mars {
 
 constexpr int QA = 255, QB = 4096, SCALE = 400, KING_BUCKETS = 8, OUTPUT_BUCKETS = 8, PLANE = 768;
@@ -71,7 +75,14 @@ struct Network {
 // out = in + rows[adds] - rows[subs]
 inline void applyRows(int16_t* out, const int16_t* in, const int16_t* const* adds, int na,
                       const int16_t* const* subs, int ns, int L) {
-#ifdef __AVX2__
+#ifdef MARS_AVX512
+    for (int i = 0; i < L; i += 32) {
+        __m512i x = _mm512_loadu_si512(in + i);
+        for (int k = 0; k < na; ++k) x = _mm512_add_epi16(x, _mm512_loadu_si512(adds[k] + i));
+        for (int k = 0; k < ns; ++k) x = _mm512_sub_epi16(x, _mm512_loadu_si512(subs[k] + i));
+        _mm512_storeu_si512(out + i, x);
+    }
+#elif defined(__AVX2__)
     for (int i = 0; i < L; i += 16) {
         __m256i x = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(in + i));
         for (int k = 0; k < na; ++k)
@@ -113,6 +124,28 @@ inline int64_t screluDot(const int16_t* a, const int16_t* w, int L) {
         total += int64_t(v * v) * w[i];
     }
     return total;
+#endif
+}
+
+// 128 * screluDot(a, hi) + screluDot(a, lo).
+inline int64_t screluDotSplit(const int16_t* a, const int16_t* hi, const int16_t* lo, int L) {
+#ifdef MARS_AVX512
+    // One pass for both halves. A 32-bit lane takes half as many terms as with AVX2, so it cannot overflow.
+    const __m512i zero = _mm512_setzero_si512(), top = _mm512_set1_epi16(QA);
+    __m512i sumHi = zero, sumLo = zero;
+    for (int i = 0; i < L; i += 32) {
+        const __m512i v = _mm512_min_epi16(_mm512_max_epi16(_mm512_loadu_si512(a + i), zero), top);
+        sumHi = _mm512_dpwssd_epi32(sumHi, _mm512_mullo_epi16(v, _mm512_loadu_si512(hi + i)), v);
+        sumLo = _mm512_dpwssd_epi32(sumLo, _mm512_mullo_epi16(v, _mm512_loadu_si512(lo + i)), v);
+    }
+    alignas(64) int32_t h[16], l[16];
+    _mm512_store_si512(h, sumHi);
+    _mm512_store_si512(l, sumLo);
+    int64_t totalHi = 0, totalLo = 0;
+    for (int i = 0; i < 16; ++i) totalHi += h[i], totalLo += l[i];
+    return 128 * totalHi + totalLo;
+#else
+    return 128 * screluDot(a, hi, L) + screluDot(a, lo, L);
 #endif
 }
 
@@ -266,7 +299,7 @@ public:
         for (int half = 0; half < 2; ++half) {
             const int16_t* a = stack[top].acc[stm ^ half];
             const size_t o = at + size_t(half) * net.L;
-            sum += 128 * screluDot(a, net.outHi.data() + o, net.L) + screluDot(a, net.outLo.data() + o, net.L);
+            sum += screluDotSplit(a, net.outHi.data() + o, net.outLo.data() + o, net.L);
         }
         const int64_t y = sum / QA + net.outBias[bucket];
         return int(y * SCALE / (QA * QB));

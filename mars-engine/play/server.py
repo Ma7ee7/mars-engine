@@ -15,7 +15,7 @@ import chess
 import chess.engine
 
 HERE = Path(__file__).resolve().parent
-ENGINE = HERE.parent / "bin" / "Mars-0.3.exe"
+ENGINE = HERE.parent / "bin" / "Mars-0.4.exe"
 PORT = 8778
 OPTIONS = {"Threads": 4, "Hash": 128}
 LEVELS = {

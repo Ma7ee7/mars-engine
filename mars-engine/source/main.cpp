@@ -1,4 +1,4 @@
-// Mars 0.3 (Mars Engine) by Kane: UCI front end and test modes.
+// Mars 0.4 (Mars Engine) by Kane: UCI front end and test modes.
 // Network and search are search unchanged from Kestrel V4, network fine-tuned from it.
 #include <filesystem>
 #include <iostream>
@@ -85,7 +85,7 @@ int main(int argc, char** argv) {
             return 0;
         }
         const std::string path = argc > 1 ? first
-                                          : (std::filesystem::path(argv[0]).parent_path() / "mars-0.3.ksn4").string();
+                                          : (std::filesystem::path(argv[0]).parent_path() / "mars-0.4.ksn4").string();
         Network net;
         net.load(path);
         const std::string mode = argc > 2 ? argv[2] : "";
@@ -157,7 +157,7 @@ int main(int argc, char** argv) {
             std::string cmd;
             s >> cmd;
             if (cmd == "uci")
-                std::cout << "id name Mars 0.3.1\nid author Kane\n"
+                std::cout << "id name Mars 0.4\nid author Kane\n"
                              "option name Hash type spin default 256 min 1 max 4096\n"
                              "option name Threads type spin default 4 min 1 max 256\n"
                              "option name Ponder type check default false\nuciok"

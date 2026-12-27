@@ -56,7 +56,7 @@ def mars_processes() -> list[psutil.Process]:
     found = []
     for p in psutil.process_iter(["name", "cmdline"]):
         line = " ".join(p.info["cmdline"] or [])
-        if str(ROOT) in line and any(x in line for x in ("run_bot.py", "supervisor.py", "Mars-0.3.exe")):
+        if str(ROOT) in line and any(x in line for x in ("run_bot.py", "supervisor.py", "Mars-0.4")):
             found.append(p)
     return found
 
@@ -85,7 +85,7 @@ def main() -> int:
         print("Dashboard")
         first = wait_for(api, 30)
         check("serves status while offline", bool(first) and first["state"] == "offline")
-        check("reports the engine version", bool(first) and first["engine"] == "Mars 0.3")
+        check("reports the engine version", bool(first) and first["engine"] == "Mars 0.4")
         check("serves the page", "Mars Engine" in requests.get(base, timeout=5).text)
         check("rejects a cross-site style POST", requests.post(base + "/api/start", timeout=5).status_code == 403)
         check("rejects a foreign Host header",
