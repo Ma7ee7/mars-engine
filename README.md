@@ -12,6 +12,7 @@ trained from scratch.
 Keep each executable in the same folder as its network file, then add it to any UCI chess GUI.
 
 - [Mars setup, bot and dashboard](mars-engine/README.md)
+- [All models, including older and experimental ones](mars-engine/docs/MODELS.md)
 - [Progress log and test results](mars-engine/PROGRESS.md)
 - Kestrel V4 match results: `match-nodes.*` and `match-time.*`
 

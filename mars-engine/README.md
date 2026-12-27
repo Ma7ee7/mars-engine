@@ -37,6 +37,7 @@ these finish the current game first. Ctrl+C twice or "Stop now" ends it immediat
 ## Documentation
 
 - [Configuration](docs/CONFIGURATION.md)
+- [Models](docs/MODELS.md)
 - [Account setup](docs/ACCOUNT_SETUP.md)
 - [Troubleshooting](docs/TROUBLESHOOTING.md)
 - [Upgrading to Mars 0.3](docs/UPGRADING.md)
