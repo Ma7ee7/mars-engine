@@ -1,0 +1,2027 @@
+{
+  "counts": {
+    "win": 374,
+    "draw": 12,
+    "loss": 9,
+    "unfinished": 5
+  },
+  "complete_pairs": 195,
+  "score": 0.9615384615384616,
+  "score_95ci": [
+    0.9445664921784918,
+    0.9785104308984314
+  ],
+  "pairs": 200,
+  "nodes": null,
+  "seconds": 0.1,
+  "threads": 1,
+  "hash_mib": 32,
+  "jobs": 6,
+  "maxplies": 300,
+  "seed": 1,
+  "net_sha256": "b1732f2f941719ac524f3193e6cf188184fd28a9699e9f23c5c3f540e3ae7e07",
+  "baseline_net_sha256": "94ee9d39615ec18c49f46494204029f53cc788d8fd7d7532d473bc6a1eb4d564",
+  "openings_sha256": "927cf0097c0796e0bab8eeff720ed1c1840d2c60c90f81323dc06b0688d2308d",
+  "games": [
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 77
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 86
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 55
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 104
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 73
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 64
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 71
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 66
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 57
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 102
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 53
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 96
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 99
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 74
+    },
+    {
+      "result": "draw",
+      "new_white": true,
+      "plies": 56
+    },
+    {
+      "result": "draw",
+      "new_white": false,
+      "plies": 38
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 65
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 50
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 91
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 70
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 69
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 66
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 57
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 100
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 33
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 82
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 101
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 96
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 75
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 118
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 35
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 120
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 59
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 94
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 61
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 70
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 111
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 56
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 117
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 112
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 51
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 90
+    },
+    {
+      "result": "draw",
+      "new_white": true,
+      "plies": 30
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 66
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 75
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 88
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 81
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 98
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 55
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 78
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 79
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 42
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 55
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 74
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 85
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 82
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 37
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 60
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 85
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 102
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 57
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 114
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 81
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 70
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 83
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 104
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 79
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 96
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 159
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 90
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 63
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 60
+    },
+    {
+      "result": "draw",
+      "new_white": true,
+      "plies": 54
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 70
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 87
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 102
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 41
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 66
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 51
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 74
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 57
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 88
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 65
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 100
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 65
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 66
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 45
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 70
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 45
+    },
+    {
+      "result": "loss",
+      "new_white": false,
+      "plies": 217
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 71
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 54
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 51
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 68
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 89
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 42
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 75
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 62
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 113
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 96
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 51
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 54
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 91
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 48
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 55
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 92
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 51
+    },
+    {
+      "result": "unfinished",
+      "new_white": false,
+      "plies": 302
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 25
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 58
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 49
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 104
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 65
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 68
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 97
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 64
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 77
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 54
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 65
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 66
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 77
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 68
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 61
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 74
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 63
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 66
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 65
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 152
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 25
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 102
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 65
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 96
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 67
+    },
+    {
+      "result": "unfinished",
+      "new_white": false,
+      "plies": 304
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 111
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 120
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 79
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 52
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 47
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 66
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 97
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 96
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 87
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 86
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 57
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 74
+    },
+    {
+      "result": "draw",
+      "new_white": true,
+      "plies": 297
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 94
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 89
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 80
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 77
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 102
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 91
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 96
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 51
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 78
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 45
+    },
+    {
+      "result": "loss",
+      "new_white": false,
+      "plies": 149
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 103
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 78
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 95
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 100
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 61
+    },
+    {
+      "result": "loss",
+      "new_white": false,
+      "plies": 107
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 87
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 72
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 93
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 84
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 83
+    },
+    {
+      "result": "draw",
+      "new_white": false,
+      "plies": 231
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 83
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 66
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 83
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 130
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 73
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 60
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 85
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 68
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 97
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 84
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 5
+    },
+    {
+      "result": "loss",
+      "new_white": false,
+      "plies": 5
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 61
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 72
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 97
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 114
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 61
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 56
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 59
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 78
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 75
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 62
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 81
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 42
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 9
+    },
+    {
+      "result": "loss",
+      "new_white": false,
+      "plies": 9
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 75
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 58
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 77
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 68
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 75
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 106
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 55
+    },
+    {
+      "result": "unfinished",
+      "new_white": false,
+      "plies": 304
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 73
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 60
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 121
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 106
+    },
+    {
+      "result": "unfinished",
+      "new_white": true,
+      "plies": 304
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 54
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 71
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 82
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 51
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 44
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 79
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 90
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 73
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 82
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 111
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 58
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 89
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 78
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 71
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 90
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 55
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 64
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 99
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 60
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 73
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 70
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 121
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 66
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 75
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 82
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 83
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 68
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 75
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 68
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 73
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 54
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 39
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 90
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 63
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 86
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 93
+    },
+    {
+      "result": "draw",
+      "new_white": false,
+      "plies": 107
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 47
+    },
+    {
+      "result": "loss",
+      "new_white": false,
+      "plies": 53
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 81
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 56
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 43
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 104
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 51
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 90
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 107
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 88
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 37
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 64
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 69
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 100
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 65
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 54
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 69
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 98
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 87
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 68
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 71
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 64
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 3
+    },
+    {
+      "result": "loss",
+      "new_white": false,
+      "plies": 3
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 69
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 86
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 85
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 88
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 65
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 76
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 69
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 94
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 85
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 86
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 61
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 74
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 119
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 70
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 79
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 96
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 59
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 62
+    },
+    {
+      "result": "draw",
+      "new_white": true,
+      "plies": 138
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 72
+    },
+    {
+      "result": "draw",
+      "new_white": true,
+      "plies": 78
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 82
+    },
+    {
+      "result": "unfinished",
+      "new_white": true,
+      "plies": 304
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 44
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 55
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 68
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 77
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 58
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 67
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 58
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 47
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 74
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 43
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 96
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 35
+    },
+    {
+      "result": "loss",
+      "new_white": false,
+      "plies": 131
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 91
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 94
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 57
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 110
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 63
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 122
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 73
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 68
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 81
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 76
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 97
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 76
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 101
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 50
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 97
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 60
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 79
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 54
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 81
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 88
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 107
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 44
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 55
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 52
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 67
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 56
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 63
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 80
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 59
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 48
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 95
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 52
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 97
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 82
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 89
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 56
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 73
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 78
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 89
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 86
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 77
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 94
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 63
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 118
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 69
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 82
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 69
+    },
+    {
+      "result": "draw",
+      "new_white": false,
+      "plies": 111
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 63
+    },
+    {
+      "result": "draw",
+      "new_white": false,
+      "plies": 94
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 59
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 62
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 89
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 86
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 91
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 54
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 89
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 130
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 67
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 64
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 57
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 68
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 57
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 60
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 93
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 228
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 7
+    },
+    {
+      "result": "loss",
+      "new_white": false,
+      "plies": 7
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 63
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 56
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 73
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 72
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 63
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 98
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 65
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 56
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 125
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 94
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 109
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 76
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 65
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 72
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 97
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 80
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 99
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 60
+    },
+    {
+      "result": "draw",
+      "new_white": true,
+      "plies": 68
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 84
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 57
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 60
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 53
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 102
+    },
+    {
+      "result": "win",
+      "new_white": true,
+      "plies": 61
+    },
+    {
+      "result": "win",
+      "new_white": false,
+      "plies": 84
+    }
+  ]
+}

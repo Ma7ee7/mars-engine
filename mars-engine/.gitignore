@@ -1,0 +1,11 @@
+.venv/
+bin/*.exe
+bin/*.ksn4
+source/build/
+bot/lichess-bot/
+config/token*
+config.yml
+logs/
+games/
+__pycache__/
+*.pgc

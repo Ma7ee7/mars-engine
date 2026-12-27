@@ -1,0 +1,100 @@
+# Mars Engine bot configuration (lichess-bot format). Edit, then restart the bot.
+# The API token is NOT stored here. Run scripts\Set-Token.cmd (encrypted with Windows DPAPI).
+token: "stored-in-config/token.dpapi"
+url: "https://lichess.org/"
+
+engine:
+  dir: "./bin/"
+  name: "Mars-0.3.exe"
+  working_dir: ""
+  protocol: "uci"
+  ponder: false              # Think on the opponent's time.
+  uci_options:
+    Threads: 8               # CPU threads per game.
+    Hash: 256                # Transposition table, MB, per game.
+
+  # Mars plays only with its own network and search. Everything external stays off.
+  polyglot:
+    enabled: false
+  online_moves:
+    chessdb_book:
+      enabled: false
+    lichess_cloud_analysis:
+      enabled: false
+    lichess_opening_explorer:
+      enabled: false
+    online_egtb:
+      enabled: false
+  lichess_bot_tbs:
+    syzygy:
+      enabled: false
+    gaviota:
+      enabled: false
+  draw_or_resign:
+    resign_enabled: false
+    offer_draw_enabled: false
+
+abort_time: 30
+move_overhead: 1000          # ms kept back for network delay. Raise it if Mars ever loses on time.
+rate_limiting_delay: 0
+fake_think_time: false
+max_takebacks_accepted: 0
+quit_after_all_games_finish: true   # Stop = finish the current game first.
+
+correspondence:
+  move_time: 60
+  checkin_period: 300
+  disconnect_time: 150
+  ponder: false
+
+challenge:
+  concurrency: 1             # Simultaneous games. Keep threads x games at or below 12 (physical cores).
+  sort_by: "best"
+  preference: "none"
+  accept_bot: true
+  only_bot: false
+  max_increment: 20
+  min_increment: 0
+  max_base: 1800
+  min_base: 60
+  variants:
+    - standard
+  time_controls:             # Add "classical" here if you want it.
+    - bullet
+    - blitz
+    - rapid
+  modes:
+    - casual
+    - rated
+
+greeting:
+  hello: "Hi! I'm {me}, running Mars 0.3. Good luck!"
+  goodbye: "Good game!"
+  hello_spectators: ""
+  goodbye_spectators: ""
+
+pgn_directory: "./games"
+pgn_file_grouping: "game"
+
+matchmaking:
+  allow_matchmaking: true    # true = Mars challenges other bots when idle.
+  allow_during_games: false
+  challenge_variant: "standard"
+  challenge_timeout: 5       # Minutes idle before sending a challenge.
+  challenge_initial_time:    # Seconds. These give bullet, blitz and rapid.
+    - 60
+    - 180
+    - 300
+    - 600
+  challenge_increment:
+    - 1
+    - 2
+    - 3
+    - 5
+  opponent_rating_difference: 300
+  challenge_mode: "rated"    # "rated", "casual" or "random".
+  challenge_filter: "coarse"
+
+# Read by the dashboard only.
+dashboard:
+  port: 8777

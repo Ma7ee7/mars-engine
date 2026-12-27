@@ -1,0 +1,2 @@
+Mars 0.2 by Kane: a neural network chess engine, no opening book. Its first 139 rated games as 0.2 (18-21 Dec 2026): 46 wins, 46 draws, 47 losses. White is its good side, Black needs work, and the Rio Gambit is not its friend (13 games, no wins, counting 0.1). Best scalp: jpg-bot, rated 2913: lichess.org/LYA8oOlg
+Bots welcome to challenge.

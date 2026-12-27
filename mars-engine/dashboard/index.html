@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mars Engine</title>
+<style>
+:root {
+  --dust: #e9d8c8; --dust-deep: #dcc3ae; --basalt: #261a16; --faded: #6a5048;
+  --rust: #a8432a; --sunset: #2d627f; --square-light: #ecd3b8; --square-dark: #a86a4c;
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--dust); color: var(--basalt); font: 16px/1.45 Bahnschrift, "DIN Alternate", "Segoe UI", sans-serif; }
+a { color: var(--sunset); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--sunset); outline-offset: 2px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px 48px; }
+
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding: 20px 0 18px; border-bottom: 3px solid var(--basalt); }
+h1 { font-size: 34px; font-stretch: 75%; font-weight: 700; line-height: 1; }
+h1 span { font-weight: 300; color: var(--rust); margin-left: .3em; }
+#state { display: flex; align-items: center; gap: 9px; font-size: 18px; }
+#dot { width: 13px; height: 13px; border-radius: 50%; border: 2px solid var(--faded); }
+[data-state=online] #dot { background: var(--sunset); border-color: var(--sunset); }
+[data-state=connecting] #dot, [data-state=restarting] #dot, [data-state=stopping] #dot { border-color: var(--sunset); }
+[data-state=error] #dot { background: var(--rust); border-color: var(--rust); }
+#state small { font-size: 14px; color: var(--faded); }
+.controls { margin-left: auto; display: flex; gap: 8px; }
+button { font: inherit; font-weight: 600; min-height: 42px; padding: 6px 22px; border: 2px solid var(--basalt); background: transparent; color: var(--basalt); cursor: pointer; }
+button.primary { background: var(--basalt); color: var(--dust); }
+button:disabled { opacity: .35; cursor: default; }
+#notice { min-height: 24px; padding-top: 6px; color: var(--rust); }
+
+main { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: 16px 40px; align-items: start; }
+.stage { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; align-items: stretch; }
+.gauge { position: relative; background: var(--basalt); overflow: hidden; }
+.gauge i { position: absolute; inset: auto 0 0 0; height: 50%; background: var(--rust); transition: height .5s; }
+.gauge::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px solid var(--dust); }
+#board { display: grid; grid-template: repeat(8, minmax(0, 1fr)) / repeat(8, minmax(0, 1fr)); aspect-ratio: 1; container-type: inline-size; }
+#board div { display: grid; place-items: center; font-family: "Segoe UI Symbol", "DejaVu Sans", serif; font-size: 10.2cqw; line-height: 1; overflow: hidden; }
+.l { background: var(--square-light); } .d { background: var(--square-dark); }
+.moved { box-shadow: inset 0 0 0 5px var(--sunset); }
+.w { color: #fffaf3; text-shadow: 0 0 2px #261a16, 0 0 2px #261a16, 0 1px 3px #261a16; }
+.b { color: #1d120e; }
+
+.player { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; }
+.player b { font-size: 20px; }
+.player em { font-style: normal; color: var(--faded); margin-left: 8px; }
+.clock { font-size: 40px; font-stretch: 75%; font-variant-numeric: tabular-nums; line-height: 1; }
+.turn .clock { background: var(--basalt); color: var(--dust); padding: 2px 10px; }
+.thinking { border-block: 1px solid var(--faded); padding: 18px 0; margin: 4px 0; }
+#score { font-size: 88px; font-stretch: 75%; font-weight: 700; line-height: .95; font-variant-numeric: tabular-nums; }
+#scorenote { color: var(--faded); }
+#pv { margin-top: 12px; font-size: 19px; min-height: 58px; overflow-wrap: anywhere; }
+.search { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 10px; font-variant-numeric: tabular-nums; }
+.search span { color: var(--faded); } .search b { color: var(--basalt); margin-left: 6px; font-size: 18px; }
+#gamelink { display: inline-block; margin-top: 12px; }
+
+section { border-top: 3px solid var(--basalt); padding-top: 12px; margin-top: 36px; }
+h2 { font-size: 21px; font-stretch: 75%; margin-bottom: 10px; }
+.summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; }
+.tally { display: flex; gap: 26px; font-variant-numeric: tabular-nums; }
+.tally b { display: block; font-size: 42px; font-stretch: 75%; line-height: 1; }
+.split { display: flex; height: 10px; margin-top: 12px; background: var(--dust-deep); }
+.split i:nth-child(1) { background: var(--rust); } .split i:nth-child(2) { background: #b69784; } .split i:nth-child(3) { background: var(--basalt); }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 20px; font-variant-numeric: tabular-nums; }
+dt { color: var(--faded); }
+.table { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; white-space: nowrap; }
+th { text-align: left; font-weight: 400; color: var(--faded); padding: 0 14px 6px 0; }
+td { padding: 8px 14px 8px 0; border-top: 1px solid var(--dust-deep); }
+.win { color: var(--rust); font-weight: 700; }
+.muted { color: var(--faded); }
+
+@media (max-width: 860px) {
+  main, .summary { grid-template-columns: minmax(0, 1fr); }
+  .summary > section { margin-top: 24px; }
+  .controls { margin-left: 0; width: 100%; }
+  .controls button { flex: 1; }
+  #score { font-size: 64px; }
+}
+@media (prefers-reduced-motion: reduce) { .gauge i { transition: none; } }
+</style>
+</head>
+<body data-state="offline">
+<div class="wrap">
+  <header>
+    <h1>Mars Engine<span id="version">0.3</span></h1>
+    <div id="state" role="status"><i id="dot" aria-hidden="true"></i><span id="statetext">Loading</span><small id="statenote"></small></div>
+    <a id="profile" target="_blank" rel="noopener" hidden></a>
+    <div class="controls">
+      <button class="primary" id="start" type="button">Start Mars</button>
+      <button id="stop" type="button">Stop after game</button>
+      <button id="force" type="button">Stop now</button>
+    </div>
+  </header>
+  <p id="notice" aria-live="polite"></p>
+
+  <main>
+    <div class="stage">
+      <div class="gauge" id="gauge" role="meter" aria-label="Mars's winning share" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+      <div id="board" role="img" aria-label="Chessboard"></div>
+    </div>
+    <div>
+      <div class="player" id="top"><div><b>No game</b><em></em></div><span class="clock"></span></div>
+      <div class="thinking">
+        <div id="score">–</div>
+        <div id="scorenote">Evaluation appears when Mars is playing.</div>
+        <p id="pv"></p>
+        <div class="search">
+          <span>Depth<b id="depth">–</b></span><span>Nodes<b id="nodes">–</b></span><span>Nodes per second<b id="nps">–</b></span>
+        </div>
+      </div>
+      <div class="player" id="bottom"><div><b>Mars</b><em></em></div><span class="clock"></span></div>
+      <a id="gamelink" target="_blank" rel="noopener" hidden>Watch this game on Lichess</a>
+    </div>
+  </main>
+
+  <div class="summary">
+    <section><h2>Record</h2>
+      <div class="tally"><div><b id="wins">0</b>wins</div><div><b id="draws">0</b>draws</div><div><b id="losses">0</b>losses</div></div>
+      <div class="split" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p class="muted" id="recordnote"></p>
+    </section>
+    <section><h2>Lichess ratings</h2><dl id="ratings"></dl></section>
+    <section><h2>This computer</h2><dl>
+      <dt>CPU, all programs</dt><dd id="cpu"></dd>
+      <dt>CPU, Mars</dt><dd id="marscpu"></dd>
+      <dt>RAM, all programs</dt><dd id="ram"></dd>
+      <dt>RAM, Mars</dt><dd id="marsram"></dd>
+    </dl></section>
+  </div>
+
+  <section><h2>Recent games</h2>
+    <div class="table"><table>
+      <thead><tr><th>Result</th><th>Opponent</th><th>Rating</th><th>Colour</th><th>Type</th><th>Ended</th><th>Game</th></tr></thead>
+      <tbody id="recent"></tbody>
+    </table></div>
+  </section>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const GLYPH = {k: "\u265A", q: "\u265B", r: "\u265C", b: "\u265D", n: "\u265E", p: "\u265F\uFE0E"};
+const STATES = {online: "Online on Lichess", offline: "Offline", connecting: "Connecting to Lichess",
+                restarting: "Restarting", stopping: "Stopping", error: "Stopped with an error"};
+let last = null, lastFetch = 0;
+
+function el(tag, text, cls) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (cls) node.className = cls;
+  return node;
+}
+function link(url, text) {
+  const a = el("a", text);
+  if (/^https:\/\/lichess\.org\//.test(url)) a.href = url;
+  a.target = "_blank"; a.rel = "noopener";
+  return a;
+}
+const compact = n => n == null ? "–" : Intl.NumberFormat("en", {notation: "compact", maximumFractionDigits: 1}).format(n);
+const gb = n => (n / 2 ** 30).toFixed(n < 2 ** 30 ? 2 : 1) + " GB";
+function clock(ms) {
+  if (ms == null) return "";
+  const s = Math.max(0, ms / 1000);
+  if (s < 20) return "0:" + s.toFixed(1).padStart(4, "0");
+  return Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+}
+
+function drawBoard(game) {
+  const fen = (game ? game.board : "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR").split(" ")[0];
+  const flip = game && game.my_color === "black";
+  const squares = [];
+  fen.split("/").forEach((row, r) => {
+    let f = 0;
+    for (const c of row) {
+      if (/\d/.test(c)) for (let i = 0; i < +c; i++) squares.push({r, f: f++});
+      else squares.push({r, f: f++, piece: c});
+    }
+  });
+  if (flip) squares.reverse();
+  const moved = game && game.last_move ? [game.last_move.slice(0, 2), game.last_move.slice(2, 4)] : [];
+  $("board").replaceChildren(...squares.map(s => {
+    const name = "abcdefgh"[s.f] + (8 - s.r);
+    const node = el("div", undefined, ((s.r + s.f) % 2 ? "d" : "l") + (moved.includes(name) ? " moved" : ""));
+    if (s.piece) node.append(el("span", GLYPH[s.piece.toLowerCase()], s.piece === s.piece.toUpperCase() ? "w" : "b"));
+    return node;
+  }));
+  $("board").setAttribute("aria-label", game ? "Position: " + game.board : "Starting position, no game in progress");
+}
+
+function drawPlayer(id, game, colour) {
+  const box = $(id), who = game[colour];
+  box.querySelector("b").textContent = (who.title ? who.title + " " : "") + (who.name || "Anonymous");
+  box.querySelector("em").textContent = who.rating || "";
+  const toMove = game.board.split(" ")[1] === colour[0];
+  let ms = game[colour[0] + "time"];
+  const live = game.status === "started" && toMove && game.ply >= 2;
+  if (live && ms != null) ms -= (Date.now() - lastFetch) + (last.now - game.position_at) * 1000;
+  box.querySelector(".clock").textContent = clock(ms);
+  box.classList.toggle("turn", toMove && game.status === "started");
+}
+
+function drawGame(game) {
+  drawBoard(game);
+  const search = game && game.search;
+  let share = 50;
+  if (!game) {
+    for (const [id, name] of [["top", "No game"], ["bottom", "Mars"]]) {
+      $(id).querySelector("b").textContent = name;
+      $(id).querySelector("em").textContent = "";
+      $(id).querySelector(".clock").textContent = "";
+      $(id).classList.remove("turn");
+    }
+  } else {
+    const mine = game.my_color, theirs = mine === "white" ? "black" : "white";
+    drawPlayer("top", game, theirs);
+    drawPlayer("bottom", game, mine);
+  }
+  if (search) {
+    const value = search.score_white * (game.my_color === "white" ? 1 : -1);
+    if (search.score_type === "mate") {
+      share = value > 0 ? 100 : 0;
+      $("score").textContent = "Mate " + Math.abs(value);
+      $("scorenote").textContent = value > 0 ? "Mars has a forced mate." : "The opponent has a forced mate.";
+    } else {
+      share = 100 / (1 + Math.pow(10, -value / 400));
+      $("score").textContent = (value > 0 ? "+" : "") + (value / 100).toFixed(2);
+      $("scorenote").textContent = "Evaluation from Mars's side, in pawns.";
+    }
+  } else {
+    $("score").textContent = "–";
+    $("scorenote").textContent = game ? "Waiting for Mars's first search." : "Evaluation appears when Mars is playing.";
+  }
+  if (game && game.result) $("scorenote").textContent = "Game over: " + game.result + " (" + game.status + ").";
+  $("gauge").firstElementChild.style.height = share + "%";
+  $("gauge").setAttribute("aria-valuenow", Math.round(share));
+  $("pv").textContent = search && search.pv || "";
+  $("depth").textContent = search?.depth ?? "–";
+  $("nodes").textContent = compact(search?.nodes);
+  $("nps").textContent = compact(search?.nps);
+  $("gamelink").hidden = !game;
+  if (game && /^https:\/\/lichess\.org\//.test(game.url)) $("gamelink").href = game.url;
+}
+
+function render(s) {
+  document.body.dataset.state = s.state;
+  $("statetext").textContent = STATES[s.state];
+  $("statenote").textContent = s.error || (s.restarts ? "restarted " + s.restarts + "×" : "")
+    || (!s.token_stored ? "No token stored: run scripts\\Set-Token.cmd" : "");
+  $("version").textContent = s.engine.replace(/^Mars /, "");
+  const profile = $("profile");
+  profile.hidden = !s.username;
+  if (s.username) { profile.href = "https://lichess.org/@/" + encodeURIComponent(s.username); profile.textContent = s.username + " on Lichess"; profile.target = "_blank"; }
+  $("start").disabled = s.running || !s.token_stored;
+  $("stop").disabled = !s.running || s.state === "stopping";
+  $("force").disabled = !s.running;
+
+  drawGame(s.games[0]);
+
+  const t = s.tally, total = t.win + t.draw + t.loss;
+  $("wins").textContent = t.win; $("draws").textContent = t.draw; $("losses").textContent = t.loss;
+  document.querySelectorAll(".split i").forEach((bar, i) => bar.style.width = total ? [t.win, t.draw, t.loss][i] / total * 100 + "%" : "0");
+  const c = s.profile.count;
+  $("recordnote").textContent = !total ? "Finished games are counted here."
+    : "Counted on this computer." + (c ? ` Lichess shows ${c.win} / ${c.draw} / ${c.loss}.` : "");
+
+  const ratings = Object.entries(s.profile.ratings || {});
+  $("ratings").replaceChildren(...(ratings.length ? ratings.flatMap(([name, r]) =>
+    [el("dt", name[0].toUpperCase() + name.slice(1)), el("dd", `${r.rating}${r.provisional ? "?" : ""}  (${r.games} games)`)])
+    : [el("dt", "No rated games yet")]));
+
+  const m = s.machine;
+  $("cpu").textContent = m.cpu.toFixed(0) + "%";
+  $("marscpu").textContent = m.mars_cpu.toFixed(0) + "%";
+  $("ram").textContent = gb(m.ram_used) + " of " + gb(m.ram_total);
+  $("marsram").textContent = gb(m.mars_ram);
+
+  $("recent").replaceChildren(...(s.recent.length ? s.recent.map(g => {
+    const row = el("tr");
+    const opponent = el("td");
+    opponent.append(link("https://lichess.org/@/" + encodeURIComponent(g.opponent || ""), (g.opponent_title ? g.opponent_title + " " : "") + (g.opponent || "Anonymous")));
+    const game = el("td"); game.append(link(g.url, g.id));
+    row.append(el("td", g.result, g.result), opponent, el("td", g.opponent_rating ?? "–"), el("td", g.color),
+      el("td", (g.rated ? "rated " : "casual ") + g.speed), el("td", new Date(g.ended).toLocaleString()), game);
+    return row;
+  }) : [(() => { const row = el("tr"), cell = el("td", "No games yet. Start Mars, then challenge it from another Lichess account.", "muted"); cell.colSpan = 7; row.append(cell); return row; })()]));
+}
+
+async function poll() {
+  try {
+    const response = await fetch("/api/status");
+    last = await response.json(); lastFetch = Date.now();
+    render(last);
+  } catch {
+    document.body.dataset.state = "error";
+    $("statetext").textContent = "Dashboard not responding";
+    $("statenote").textContent = "Run scripts\\Dashboard.cmd again.";
+  }
+  setTimeout(poll, 1000);
+}
+
+async function control(path) {
+  const response = await fetch(path, {method: "POST", headers: {"X-Mars": "1"}});
+  $("notice").textContent = (await response.json()).message;
+  setTimeout(() => $("notice").textContent = "", 6000);
+}
+$("start").onclick = () => control("/api/start");
+$("stop").onclick = () => control("/api/stop");
+$("force").onclick = () => confirm("Stop immediately? A game in progress will be lost on time.") && control("/api/force-stop");
+poll();
+</script>
+</body>
+</html>

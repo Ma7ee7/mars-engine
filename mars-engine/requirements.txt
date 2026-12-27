@@ -1,0 +1,13 @@
+backoff==2.2.1
+certifi==2026.11.20
+charset-normalizer==3.5.3
+chess==2.0.0
+idna==3.22
+markdown-it-py==4.4.0
+mdurl==0.1.2
+psutil==7.2.2
+Pygments==2.21.0
+PyYAML==6.0.5
+requests==2.34.2
+rich==15.0.0
+urllib3==2.8.1

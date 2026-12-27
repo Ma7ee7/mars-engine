@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Mars</title>
+<style>
+:root {
+  --dust: #e9d8c8; --dust-deep: #dcc3ae; --basalt: #261a16; --faded: #6a5048;
+  --rust: #a8432a; --sunset: #2d627f; --square-light: #ecd3b8; --square-dark: #a86a4c;
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--dust); color: var(--basalt); font: 16px/1.45 Bahnschrift, "DIN Alternate", "Segoe UI", sans-serif; }
+:focus-visible { outline: 3px solid var(--sunset); outline-offset: 2px; }
+main { display: grid; grid-template-columns: auto minmax(240px, 320px); justify-content: center; align-items: start; gap: 32px; padding: 24px; }
+.table { position: relative; align-self: start; width: min(calc(100vh - 48px), calc(100vw - 420px)); min-width: 320px; }
+#board { display: grid; grid-template-columns: repeat(8, 1fr); aspect-ratio: 1; container-type: inline-size; border: 3px solid var(--basalt); user-select: none; }
+#arrows { position: absolute; top: 3px; left: 3px; width: calc(100% - 6px); aspect-ratio: 1; pointer-events: none; }
+#board button { position: relative; display: grid; place-items: center; border: 0; padding: 0; aspect-ratio: 1; min-width: 0; font-family: "Segoe UI Symbol", "DejaVu Sans", serif; font-size: 10.2cqw; line-height: 1; cursor: pointer; }
+#board button:focus-visible { outline-offset: -4px; z-index: 1; }
+#board .light { background: var(--square-light); } #board .dark { background: var(--square-dark); }
+#board .last { box-shadow: inset 0 0 0 5px var(--sunset); }
+#board .picked { background: var(--sunset); }
+#board .check { background: var(--rust); }
+#board .target::after { content: ""; position: absolute; width: 28%; height: 28%; border-radius: 50%; background: var(--sunset); opacity: .75; }
+#board .target.full::after { width: 92%; height: 92%; background: none; border: 4px solid var(--sunset); }
+.white { color: #fffaf3; text-shadow: 0 0 2px #261a16, 0 0 2px #261a16, 0 1px 3px #261a16; }
+.black { color: #1d120e; }
+h1 { font-size: 34px; font-stretch: 75%; line-height: 1; padding-bottom: 16px; border-bottom: 3px solid var(--basalt); }
+h1 span { font-weight: 300; color: var(--rust); margin-right: .3em; }
+#status { font-size: 28px; font-stretch: 75%; font-weight: 700; line-height: 1.15; min-height: 66px; padding-top: 16px; }
+#eval { color: var(--faded); min-height: 24px; }
+fieldset { border: 0; padding: 0; margin-top: 18px; }
+legend, label.name { font-weight: 600; display: block; margin-bottom: 6px; }
+select, .row button, #promo button { font: inherit; font-weight: 600; min-height: 42px; border: 2px solid var(--basalt); background: transparent; color: var(--basalt); cursor: pointer; }
+select { width: 100%; padding: 4px 8px; }
+.row { display: flex; gap: 8px; }
+.row button { flex: 1; }
+.row button.primary { background: var(--basalt); color: var(--dust); }
+.row [hidden] { display: none; }
+.hint { color: var(--faded); font-size: 14px; margin-top: 10px; }
+.row button:disabled { opacity: .4; cursor: default; }
+#moves { margin-top: 24px; border-top: 3px solid var(--basalt); padding-top: 10px; max-height: 34vh; overflow-y: auto; font-variant-numeric: tabular-nums; list-style: none; padding-left: 0; }
+#moves li { display: grid; grid-template-columns: 3ch 1fr 1fr; gap: 12px; }
+#moves li span:first-child { color: var(--faded); }
+dialog { margin: auto; border: 3px solid var(--basalt); background: var(--dust); color: var(--basalt); padding: 18px; }
+#promo { display: flex; gap: 8px; margin-top: 10px; }
+#promo button { width: 72px; height: 72px; font-size: 46px; font-family: "Segoe UI Symbol", serif; }
+@media (max-width: 760px) {
+  main { grid-template-columns: 1fr; padding: 10px; gap: 16px; }
+  .table { width: 100%; min-width: 0; }
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="table"><div id="board" role="group" aria-label="Chess board"></div><svg id="arrows" viewBox="0 0 8 8" aria-hidden="true"></svg></div>
+  <aside>
+    <h1><span>Play</span>Mars</h1>
+    <p id="status" role="status"></p>
+    <p id="eval"></p>
+    <fieldset>
+      <label class="name" for="level">Strength</label>
+      <select id="level">
+        <option value="easiest">Easiest (looks at 100 positions)</option>
+        <option value="easy">Easy (looks at 2,000 positions)</option>
+        <option value="strong" selected>Strong (1 second a move)</option>
+        <option value="full">Stronger (5 seconds a move)</option>
+      </select>
+    </fieldset>
+    <fieldset>
+      <legend>New game as</legend>
+      <div class="row">
+        <button id="asWhite" class="primary">White</button>
+        <button id="asBlack">Black</button>
+      </div>
+    </fieldset>
+    <fieldset class="row">
+      <button id="undo">Take back</button>
+      <button id="resign">Resign</button>
+      <button id="confirm" class="primary" hidden>Yes, resign</button>
+      <button id="cancel" hidden>Keep playing</button>
+      <button id="retry" hidden>Ask Mars again</button>
+    </fieldset>
+    <p class="hint">Right-drag draws an arrow and right-click marks a square. Hold Shift, Alt or Ctrl for other colours. Left-click the board to clear.</p>
+    <ol id="moves" aria-label="Moves"></ol>
+  </aside>
+</main>
+<dialog id="dialog"><p>Promote the pawn to</p><div id="promo"></div></dialog>
+
+<script>
+const $ = id => document.getElementById(id);
+const GLYPH = {k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟"};
+const NAME = {k: "king", q: "queen", r: "rook", b: "bishop", n: "knight", p: "pawn"};
+let me = "white", pos = null, picked = null, busy = false, game = 0, error = "", evalText = "", confirming = false, resigned = false;
+const marks = new Map(), arrows = new Map();  // square -> colour, "e2e4" -> colour
+let drawing = null;
+
+async function post(path, body) {
+  let res;
+  try {
+    res = await fetch(path, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+  } catch {
+    throw new Error("The game server is not running. Start scripts\\Play.cmd, then try again.");
+  }
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error);
+  return data;
+}
+
+// Every change goes through here; a newer game makes older replies irrelevant.
+async function update(moves) {
+  const id = game;
+  busy = true; error = ""; picked = null; confirming = false; render();
+  try {
+    let next = await post("/api/state", {moves});
+    if (id !== game) return;
+    pos = next; render();
+    if (!pos.over && pos.turn !== me) {
+      next = await post("/api/reply", {moves: pos.moves, level: $("level").value, game: id});
+      if (id !== game) return;
+      pos = next;
+      evalText = describe(next.eval);
+    }
+  } catch (e) {
+    if (id !== game) return;
+    error = e.message;
+  }
+  busy = false; render();
+}
+
+function describe(ev) {
+  if (!ev) return "";
+  const sign = me === "white" ? 1 : -1;
+  if (ev.mate !== undefined) return ev.mate * sign > 0 ? "Mars sees a forced mate for you." : "Mars sees a forced mate against you.";
+  const pawns = ev.cp * sign / 100;
+  if (Math.abs(pawns) < 0.3) return "Mars thinks the game is level.";
+  return `Mars thinks ${pawns > 0 ? "you are" : "it is"} ahead by ${Math.abs(pawns).toFixed(1)} pawns.`;
+}
+
+function newGame(colour) {
+  game = Date.now(); me = colour; evalText = ""; pos = null; resigned = false; clearDrawings();
+  update([]);
+}
+
+function tryMove(from, to) {
+  if (busy || resigned || !pos || pos.turn !== me) return;
+  const options = pos.legal.filter(m => m.startsWith(from + to));
+  if (!options.length) return;
+  if (options.length === 1) return update([...pos.moves, options[0]]);
+  $("promo").replaceChildren(...["q", "r", "b", "n"].map(p => {
+    const b = document.createElement("button");
+    b.textContent = GLYPH[p] + "\uFE0E";
+    b.setAttribute("aria-label", NAME[p]);
+    b.onclick = () => { $("dialog").close(); update([...pos.moves, from + to + p]); };
+    return b;
+  }));
+  $("dialog").showModal();
+}
+
+const mine = sq => !resigned && pos && pos.turn === me && pos.pieces[sq] && (pos.pieces[sq] === pos.pieces[sq].toUpperCase()) === (me === "white");
+
+function click(sq) {
+  if (busy || resigned) return;
+  if (picked && pos.legal.some(m => m.startsWith(picked + sq))) return tryMove(picked, sq);
+  picked = mine(sq) && picked !== sq ? sq : null;
+  render();
+}
+
+const squares = [];
+function buildBoard() {
+  for (let i = 0; i < 64; i++) {
+    const b = document.createElement("button");
+    b.onclick = () => click(b.dataset.sq);
+    b.ondragstart = e => {
+      if (busy || !mine(b.dataset.sq)) return e.preventDefault();
+      picked = b.dataset.sq;
+      e.dataTransfer.setData("text/plain", picked);
+      setTimeout(render);
+    };
+    b.ondragover = e => e.preventDefault();
+    b.ondrop = e => { e.preventDefault(); if (picked) tryMove(picked, b.dataset.sq); };
+    squares.push(b);
+  }
+  $("board").append(...squares);
+}
+
+function status() {
+  if (resigned) return "You resigned. Mars wins.";
+  if (error) return error;
+  if (!pos) return "Setting up the board";
+  if (confirming && !pos.over) return "Resign this game?";
+  if (pos.over) {
+    const {winner, reason} = pos.over;
+    if (!winner) return `Draw: ${reason}.`;
+    return winner === me ? "Checkmate. You win." : "Checkmate. Mars wins.";
+  }
+  if (pos.turn !== me) return "Mars is thinking";
+  return pos.check ? "You are in check." : "Your move.";
+}
+
+function render() {
+  const last = pos && pos.moves.at(-1);
+  squares.forEach((b, i) => {
+    const row = Math.floor(i / 8), col = i % 8;
+    const file = me === "white" ? col : 7 - col, rank = me === "white" ? 8 - row : row + 1;
+    const sq = "abcdefgh"[file] + rank;
+    const piece = pos?.pieces[sq];
+    const target = picked && pos.legal.some(m => m.startsWith(picked + sq));
+    const colour = piece && (piece === piece.toUpperCase() ? "white" : "black");
+    b.dataset.sq = sq;
+    b.className = [(row + col) % 2 ? "dark" : "light", colour, last && (last.slice(0, 2) === sq || last.slice(2, 4) === sq) && "last",
+      picked === sq && "picked", pos?.check === sq && "check", target && "target", target && piece && "full"].filter(Boolean).join(" ");
+    b.textContent = piece ? GLYPH[piece.toLowerCase()] + "\uFE0E" : "";
+    b.draggable = !!mine(sq);
+    b.style.backgroundImage = marks.has(sq) ? `linear-gradient(${marks.get(sq)}b3, ${marks.get(sq)}b3)` : "";
+    b.setAttribute("aria-label", piece ? `${sq}, ${colour} ${NAME[piece.toLowerCase()]}` : sq);
+  });
+  $("status").textContent = status();
+  $("eval").textContent = evalText;
+  $("undo").disabled = busy || resigned || !pos || pos.moves.length < (me === "white" ? 1 : 2);
+  const live = !!pos && !pos.over && !resigned;
+  if (!live) confirming = false;
+  $("resign").disabled = !live;
+  $("undo").hidden = $("resign").hidden = confirming;
+  $("confirm").hidden = $("cancel").hidden = !confirming;
+  $("retry").hidden = !(error && pos) || resigned || confirming;
+  drawArrows();
+  const rows = [];
+  for (let i = 0; i < (pos?.san.length || 0); i += 2) {
+    const li = document.createElement("li");
+    for (const text of [`${i / 2 + 1}.`, pos.san[i], pos.san[i + 1] || ""]) {
+      const s = document.createElement("span"); s.textContent = text; li.append(s);
+    }
+    rows.push(li);
+  }
+  $("moves").replaceChildren(...rows);
+  $("moves").scrollTop = $("moves").scrollHeight;
+}
+
+$("asWhite").onclick = () => newGame("white");
+$("asBlack").onclick = () => newGame("black");
+$("resign").onclick = () => { confirming = true; render(); };
+$("cancel").onclick = () => { confirming = false; render(); };
+$("confirm").onclick = () => {
+  game = Date.now();  // drops any reply Mars is still working on
+  resigned = true; confirming = false; busy = false; picked = null; error = "";
+  render();
+};
+$("retry").onclick = () => update(pos.moves);
+$("undo").onclick = () => {
+  // Back to your previous turn: your move and Mars's answer, or just yours if Mars has not replied.
+  const n = pos.turn === me ? 2 : 1;
+  game = Date.now(); evalText = "";
+  update(pos.moves.slice(0, -n));
+};
+
+// Arrows and square marks, drawn with the right mouse button.
+const colourFor = (e, plain) => e.shiftKey ? "#4f8a1e" : e.altKey ? "#1f7fb8" : e.ctrlKey || e.metaKey ? (plain === "#d0342c" ? "#e58a00" : "#d0342c") : plain;
+const squareAt = e => document.elementFromPoint(e.clientX, e.clientY)?.closest("#board button")?.dataset.sq;
+
+function clearDrawings() {
+  marks.clear(); arrows.clear(); drawing = null;
+}
+
+function centre(sq) {
+  const file = "abcdefgh".indexOf(sq[0]), rank = Number(sq[1]);
+  return me === "white" ? [file + .5, 8.5 - rank] : [7.5 - file, rank - .5];
+}
+
+const toward = ([x, y], [tx, ty], d) => {
+  const length = Math.hypot(tx - x, ty - y);
+  return [x + (tx - x) / length * d, y + (ty - y) / length * d];
+};
+
+function arrowShape(from, to, colour) {
+  const a = centre(from), z = centre(to), dx = z[0] - a[0], dy = z[1] - a[1];
+  const points = [a, z];
+  // Knight moves bend: the long leg first, then the short one.
+  if (Math.abs(dx * dy) === 2) points.splice(1, 0, Math.abs(dx) === 2 ? [z[0], a[1]] : [a[0], z[1]]);
+  const before = points.at(-2), base = toward(z, before, .42);
+  const line = [toward(a, points[1], .32), ...points.slice(1, -1), base];
+  const nx = -(z[1] - base[1]) / .42 * .27, ny = (z[0] - base[0]) / .42 * .27;
+  return `<g opacity=".82"><polyline points="${line.join(" ")}" fill="none" stroke="${colour}" stroke-width=".19" stroke-linejoin="miter"/>`
+    + `<polygon points="${z} ${base[0] + nx},${base[1] + ny} ${base[0] - nx},${base[1] - ny}" fill="${colour}"/></g>`;
+}
+
+function drawArrows() {
+  const all = [...arrows];
+  if (drawing?.to && drawing.to !== drawing.from) all.push([drawing.from + drawing.to, drawing.colour]);
+  $("arrows").innerHTML = all.map(([key, colour]) => arrowShape(key.slice(0, 2), key.slice(2), colour)).join("");
+}
+
+const toggle = (map, key, colour) => map.get(key) === colour ? map.delete(key) : map.set(key, colour);
+
+$("board").addEventListener("contextmenu", e => e.preventDefault());
+$("board").addEventListener("pointerdown", e => {
+  const sq = squareAt(e);
+  if (!sq) return;
+  if (e.button === 2) {
+    e.preventDefault();
+    drawing = {from: sq, to: sq, colour: "#e58a00"};
+  } else if (e.button === 0 && (marks.size || arrows.size)) {
+    // No full render here: rebuilding the pieces mid-press can upset a drag.
+    clearDrawings(); drawArrows();
+    squares.forEach(b => b.style.backgroundImage = "");
+  }
+});
+window.addEventListener("pointermove", e => {
+  if (!drawing) return;
+  drawing.to = squareAt(e);
+  drawing.colour = colourFor(e, "#e58a00");
+  drawArrows();
+});
+window.addEventListener("pointerup", e => {
+  if (!drawing || e.button !== 2) return;
+  const {from} = drawing, to = squareAt(e);
+  drawing = null;
+  if (to === from) toggle(marks, from, colourFor(e, "#d0342c"));
+  else if (to) toggle(arrows, from + to, colourFor(e, "#e58a00"));
+  render();
+});
+window.addEventListener("pointercancel", () => { drawing = null; drawArrows(); });
+
+buildBoard();
+newGame("white");
+</script>
+</body>
+</html>

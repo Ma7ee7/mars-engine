@@ -1,0 +1,17 @@
+# Only the chess engines belong in this repository.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/mars-engine/
+!/source/
+!/Kestrel-V4.exe
+!/kestrel-v4
+!/kestrel-v4.ksn4
+!/match-nodes.*
+!/match-time.*
+!/metrics.jsonl
+
+# Mars: local data, on top of mars-engine/.gitignore
+/mars-engine/training/data/
+/mars-engine/config/token*
