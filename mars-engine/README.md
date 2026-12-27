@@ -1,8 +1,11 @@
 # Mars Engine
 
 Mars 0.3 by Kane: a UCI chess engine (6.31M-parameter KSN4 network) and a Lichess bot around it.
-It is Kestrel V4 renamed. The network file and the search are unchanged, and `tests\verify.py`
-checks move and evaluation parity against the original executable.
+Its network was trained from scratch (see `training\mars_train_colab.ipynb`) and is not the Kestrel V4
+network. The engine code and network format grew out of Kestrel V4, with changes to the search since.
+
+Only the first release, Mars 0.1, was Kestrel V4 renamed. `tests\verify.py` still compares against
+Kestrel V4 by default, so its parity checks are expected to fail for Mars 0.3.
 
 ## Quick start
 

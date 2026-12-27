@@ -1,7 +1,8 @@
 # Mars Engine
 
 A UCI chess engine with its own neural network, and the Lichess bot that runs it. This repository
-also holds Kestrel V4, the original engine Mars is built on.
+also holds Kestrel V4, the original engine whose code Mars grew out of. The Mars 0.3 network was
+trained from scratch.
 
 | Engine | Where | Ready to run |
 |---|---|---|
