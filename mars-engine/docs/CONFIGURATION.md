@@ -6,7 +6,7 @@ Everything is in `config\mars.yml` (the lichess-bot format). Restart the bot aft
 |---|---|---|
 | CPU threads per game | `engine.uci_options.Threads` | 8 |
 | Hash (MB) per game | `engine.uci_options.Hash` | 1024 |
-| Simultaneous games | `challenge.concurrency` | 1 |
+| Simultaneous games | `challenge.concurrency` | 2 (1 reserved for people by `games_reserved_for_humans`) |
 | Pondering | `engine.ponder` | true |
 | Network-delay reserve (ms) | `move_overhead` | 1000 |
 | Accepted speeds | `challenge.time_controls` | blitz, rapid |
@@ -15,7 +15,8 @@ Everything is in `config\mars.yml` (the lichess-bot format). Restart the bot aft
 | Automatic matchmaking | `matchmaking.allow_matchmaking` | false |
 | Dashboard port | `dashboard.port` | 8777 |
 
-Keep `Threads x concurrency` at or below 12 (the 7900X's physical cores). With pondering on, the
+Keep `Threads x bot games` at or below 12 (the 7900X's physical cores). The slot reserved for people goes
+over that while a person and a bot are both playing (16 threads). With pondering on, the
 engine also uses its threads during the opponent's turn.
 
 ## Matchmaking against bots

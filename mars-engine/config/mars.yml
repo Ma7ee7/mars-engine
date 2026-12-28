@@ -48,9 +48,10 @@ correspondence:
   ponder: false
 
 challenge:
-  concurrency: 1             # Simultaneous games. Keep threads x games at or below 12 (physical cores).
+  concurrency: 2             # One normal game, plus one slot only people can use.
+  games_reserved_for_humans: 1   # So bots get 1 game at a time and a person never waits behind them.
   sort_by: "best"
-  preference: "none"
+  preference: "human"        # People go first in the queue.
   accept_bot: true
   only_bot: false
   max_increment: 20
