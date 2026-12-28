@@ -116,3 +116,18 @@ move's PV side line, not on the played move; a training converter must read it f
 - Speed with 8 threads, median of 3 runs of `bench 19`: 0.3 10.0M nodes/s, 0.4 AVX2 8.3M,
   0.4 AVX-512 9.6M.
 - The old experiment formerly called `mars-0.4.ksn4` is now `mars-exp-0.4.ksn4`.
+
+## Mars 0.4.1 (2026-12-27)
+
+- Same network as 0.4 (`mars-0.4.ksn4`). The transposition table key now groups nearby fifty-move
+  counters instead of using the exact count, so more earlier results are reused.
+- Against 0.4, 1 thread, 16 MB hash, no pondering: 1,200 games at 40,000 nodes 306W 643D 251L,
+  +16 Elo (95% +3 to +29); 800 games at 5s+0.05 157W 527D 116L, +18 Elo (+5 to +30).
+  Not tested with 8 threads, pondering or longer clocks. Played with `training\engine_match.py`.
+- Bot settings: pondering on and Hash 1024 MB (was off and 256). Neither was measured in a match.
+- Dashboard: engine output while pondering is read against the predicted position, which stops
+  the "monitoring hook failed" errors.
+- Tried and left off: using more of the clock (`build.ps1 -Tag clock2 -Define MARS_CLOCK2`),
+  600 games at 5s+0.05 107W 395D 98L, +5 Elo (-9 to +20), not conclusive.
+- `tests\verify.py --quick` all passed, with the AVX-512 build as the parity reference: both builds
+  search identically. `tests\integration.py` all passed on a copy of the project with 3 threads.

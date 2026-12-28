@@ -4,10 +4,10 @@ Everything is in `config\mars.yml` (the lichess-bot format). Restart the bot aft
 
 | Setting | Key | Default |
 |---|---|---|
-| CPU threads per game | `engine.uci_options.Threads` | 4 |
-| Hash (MB) per game | `engine.uci_options.Hash` | 256 |
+| CPU threads per game | `engine.uci_options.Threads` | 8 |
+| Hash (MB) per game | `engine.uci_options.Hash` | 1024 |
 | Simultaneous games | `challenge.concurrency` | 1 |
-| Pondering | `engine.ponder` | false |
+| Pondering | `engine.ponder` | true |
 | Network-delay reserve (ms) | `move_overhead` | 1000 |
 | Accepted speeds | `challenge.time_controls` | blitz, rapid |
 | Casual / rated | `challenge.modes` | both |

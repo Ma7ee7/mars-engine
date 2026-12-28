@@ -370,9 +370,11 @@ public:
         return board.isRepetition(ply ? 1 : 2);
     }
 
-    // Evaluations are scaled by the fifty-move counter, so the exact counter is part of the key.
+    // Evaluations are scaled by the fifty-move counter, but the stored one is unscaled, so nearby
+    // counters can share an entry. Near the limit the buckets keep scores that depend on it apart.
     static uint64_t ttKey(const Board& b) {
-        const uint64_t clock = b.halfMoveClock();
+        const uint64_t half = b.halfMoveClock();
+        const uint64_t clock = half < 20 ? 0 : (half - 12) / 8;
         return b.hash() ^ (clock * 0x9e3779b97f4a7c15ull);
     }
 
@@ -700,6 +702,9 @@ public:
         const Board rootBoard = board;
         Move completedMove = bestMove;
         int stable = 0;
+#ifdef MARS_CLOCK2
+        int scores[MAXPLY] = {};
+#endif
         for (int depth = 1; depth <= shared.limits.depth; ++depth) {
             // Helpers skip some depths so that threads explore different trees.
             if (id && depth > 2 && (depth + id) % 4 == 0) continue;
@@ -727,7 +732,12 @@ public:
             completed = depth;
             if (id) continue;
             report();  // bestMove is completedMove here
-            const double factor = stable >= 6 ? 0.6 : stable >= 3 ? 0.8 : stable >= 1 ? 1.0 : 1.4;
+            double factor = stable >= 6 ? 0.6 : stable >= 3 ? 0.8 : stable >= 1 ? 1.0 : 1.4;
+#ifdef MARS_CLOCK2
+            // Think longer when the position turns out worse than it looked a few depths ago.
+            scores[depth] = score;
+            if (depth > 8) factor *= 1.0 + std::clamp(scores[depth - 4] - score, 0, 50) / 50.0;
+#endif
             if (shared.limits.soft >= 0) {
                 shared.target = int64_t(shared.limits.soft * factor);
                 if (shared.targetReached()) break;

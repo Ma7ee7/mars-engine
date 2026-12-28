@@ -5,13 +5,13 @@ url: "https://lichess.org/"
 
 engine:
   dir: "./bin/"
-  name: "Mars-0.4-avx512.exe"   # Needs AVX512-VNNI. Other CPUs: "Mars-0.4.exe", here and in bot/common.py.
+  name: "Mars-0.4.1-avx512.exe"   # Needs AVX512-VNNI. Other CPUs: "Mars-0.4.1.exe", here and in bot/common.py.
   working_dir: ""
   protocol: "uci"
-  ponder: false              # Think on the opponent's time.
+  ponder: true               # Think on the opponent's time.
   uci_options:
     Threads: 8               # CPU threads per game.
-    Hash: 256                # Transposition table, MB, per game.
+    Hash: 1024               # Transposition table, MB, per game.
 
   # Mars plays only with its own network and search. Everything external stays off.
   polyglot:
@@ -68,7 +68,7 @@ challenge:
     - rated
 
 greeting:
-  hello: "Hi! I'm {me}, running Mars 0.4. Good luck!"
+  hello: "Hi! I'm {me}, running Mars 0.4.1. Good luck!"
   goodbye: "Good game!"
   hello_spectators: ""
   goodbye_spectators: ""

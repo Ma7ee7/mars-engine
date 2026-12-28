@@ -1,4 +1,4 @@
-// Mars 0.4 (Mars Engine) by Kane: UCI front end and test modes.
+// Mars 0.4.1 (Mars Engine) by Kane: UCI front end and test modes.
 // Network and search are search unchanged from Kestrel V4, network fine-tuned from it.
 #include <filesystem>
 #include <iostream>
@@ -157,7 +157,7 @@ int main(int argc, char** argv) {
             std::string cmd;
             s >> cmd;
             if (cmd == "uci")
-                std::cout << "id name Mars 0.4\nid author Kane\n"
+                std::cout << "id name Mars 0.4.1\nid author Kane\n"
                              "option name Hash type spin default 256 min 1 max 4096\n"
                              "option name Threads type spin default 4 min 1 max 256\n"
                              "option name Ponder type check default false\nuciok"
@@ -247,11 +247,17 @@ int main(int argc, char** argv) {
                     limits.hard = std::max<int64_t>(1, movetime - 5);
                 else if (wtime >= 0 || btime >= 0) {
                     const int64_t left = std::max<int64_t>(1, remain - 30);
+#ifdef MARS_CLOCK2
+                    const int64_t base = left / (movestogo > 0 ? std::min<int64_t>(movestogo, 40) : 20) + inc * 3 / 4;
+                    const int64_t share = 7;
+#else
                     const int64_t base = left / (movestogo > 0 ? std::min<int64_t>(movestogo, 40) : 25) + inc * 3 / 4;
+                    const int64_t share = 6;
+#endif
                     // Leave more of the last quarter-second for returning and sending the move.
                     const int64_t ceiling = left < 250 ? left / 3 : left * 7 / 10;
                     limits.hard = std::max<int64_t>(1, std::min(base * 3, ceiling));
-                    limits.soft = std::clamp<int64_t>(base * 6 / 10, 1, limits.hard);
+                    limits.soft = std::clamp<int64_t>(base * share / 10, 1, limits.hard);
                 }
                 engine.go(board, limits, infinite, true, ponder);
             } else if (cmd == "ponderhit")

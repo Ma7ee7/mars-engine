@@ -1,2 +1,2 @@
-Mars 0.4 by Kane: a neural network chess engine, no opening book. New in 0.4: a bigger network, trained from scratch, and a faster AVX-512 build. It scored +26 Elo against Mars 0.3 in testing (400 games, equal nodes). Now finding out what it can do on a real clock.
+Mars 0.4.1 by Kane: a neural network chess engine, no opening book. New in 0.4.1: a better search memory, worth about +18 Elo over Mars 0.4 in testing (800 fast games), and it now thinks on your time too. Its network was trained from scratch.
 Bots welcome to challenge.

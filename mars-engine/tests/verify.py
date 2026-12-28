@@ -1,4 +1,4 @@
-"""Verification suite for Mars 0.4.
+"""Verification suite for Mars 0.4.1.
 
     .venv\\Scripts\\python tests\\verify.py                # everything
     .venv\\Scripts\\python tests\\verify.py --quick        # smaller position sets
@@ -22,7 +22,7 @@ from pathlib import Path
 import chess
 
 ROOT = Path(__file__).resolve().parent.parent
-ENGINE = ROOT / "bin" / "Mars-0.4.exe"
+ENGINE = ROOT / "bin" / "Mars-0.4.1.exe"
 NET = ROOT / "bin" / "mars-0.4.ksn4"
 NET_SHA256 = "dc7fec04fd334c13fa7abe9e382286a559178aafa2b9d31f98da0cd51e54ef1b"
 
@@ -152,7 +152,7 @@ def test_identification() -> None:
     e = Uci(ENGINE)
     e.send("uci")
     out = e.until("uciok", 30)
-    check("id name Mars 0.4", "id name Mars 0.4" in out)
+    check("id name Mars 0.4.1", "id name Mars 0.4.1" in out)
     check("id author Kane", "id author Kane" in out)
     check("default Threads 4", "option name Threads type spin default 4 min 1 max 256" in out)
     check("default Hash 256", "option name Hash type spin default 256 min 1 max 4096" in out)

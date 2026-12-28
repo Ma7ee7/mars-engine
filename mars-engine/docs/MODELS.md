@@ -1,8 +1,8 @@
 # Models
 
-Every network is in the KSN4 format. The files below are in `bin/`. Any of them runs in Mars 0.4:
+Every network is in the KSN4 format. The files below are in `bin/`. Any of them runs in Mars 0.4.1:
 
-    bin\Mars-0.4.exe bin\mars-0.2.ksn4
+    bin\Mars-0.4.1.exe bin\mars-0.2.ksn4
 
 | Network | What it is | Same file as |
 |---|---|---|

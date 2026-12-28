@@ -61,12 +61,35 @@ def _guard(function):
 
 # ---- search output -----------------------------------------------------------------------
 
+def _parse_position(command: str) -> chess.Board:
+    """The board of a UCI 'position startpos|fen ... [moves ...]' command."""
+    setup, _, moves = command.removeprefix("position ").partition(" moves ")
+    board = chess.Board() if setup.strip() == "startpos" else chess.Board(setup.strip().removeprefix("fen "))
+    for move in moves.split():
+        board.push_uci(move)
+    return board
+
+
 class _EngineOutput(logging.Handler):
-    """python-chess logs every line the engine prints; pick up the 'info' lines."""
+    """python-chess logs every line the engine prints; pick up the 'info' lines.
+
+    They describe the last position sent to the engine. While pondering that is a predicted
+    position, not the one on the live board.
+    """
+
+    position: chess.Board | None = None
 
     @_guard
     def emit(self, record: logging.LogRecord) -> None:
-        if not str(record.msg).endswith(">> %s") or len(record.args or ()) < 2:
+        if len(record.args or ()) < 2:
+            return
+        if str(record.msg).endswith("<< %s"):
+            sent = str(record.args[1])
+            if sent.startswith("position "):
+                self.position = None  # nothing is shown if this position cannot be read
+                self.position = _parse_position(sent)
+            return
+        if not str(record.msg).endswith(">> %s"):
             return
         words = str(record.args[1]).split()
         if not words or words[0] != "info" or "score" not in words or "board" not in _game:
@@ -77,7 +100,9 @@ class _EngineOutput(logging.Handler):
                 info[key] = int(words[words.index(key) + 1])
         at = words.index("score")
         info["score_type"], value = words[at + 1], int(words[at + 2])
-        board = chess.Board(_game["board"])
+        board = self.position
+        if board is None:
+            return
         info["score_white"] = value if board.turn == chess.WHITE else -value
         if "pv" in words:
             line = [chess.Move.from_uci(m) for m in words[words.index("pv") + 1:]]
